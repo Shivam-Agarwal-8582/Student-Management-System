@@ -1,0 +1,530 @@
+{
+  "info": {
+    "name": "Student Management System API",
+    "description": "Complete Postman collection for the Student Management System REST API. Includes Authentication, Student, Faculty, Course, Attendance, Marks, and Dashboard modules.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "jwt_token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1 - Authentication",
+      "item": [
+        {
+          "name": "Register Admin",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "{{base_url}}/api/auth/register", "host": ["{{base_url}}"], "path": ["api", "auth", "register"]},
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@studentmanagement.com\",\n  \"password\": \"admin123\",\n  \"role\": \"ADMIN\",\n  \"name\": \"System Admin\",\n  \"phone\": \"+9199999999\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Register Faculty",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "{{base_url}}/api/auth/register", "host": ["{{base_url}}"], "path": ["api", "auth", "register"]},
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"dr.smith@college.com\",\n  \"password\": \"faculty123\",\n  \"role\": \"FACULTY\",\n  \"name\": \"Dr. Alan Smith\",\n  \"phone\": \"+9188888888\",\n  \"qualification\": \"Ph.D. in Computer Science\",\n  \"departmentId\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Register Student",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "{{base_url}}/api/auth/register", "host": ["{{base_url}}"], "path": ["api", "auth", "register"]},
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john.doe@student.com\",\n  \"password\": \"student123\",\n  \"role\": \"STUDENT\",\n  \"name\": \"John Doe\",\n  \"phone\": \"+9177777777\",\n  \"rollNumber\": \"CS-2026-001\",\n  \"dob\": \"2004-05-15\",\n  \"gender\": \"MALE\",\n  \"address\": \"123 Main Street\",\n  \"semester\": 4,\n  \"departmentId\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Login (ADMIN)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json();",
+                  "if (json.success && json.data && json.data.token) {",
+                  "  pm.collectionVariables.set('jwt_token', json.data.token);",
+                  "  console.log('JWT Token saved:', json.data.token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "{{base_url}}/api/auth/login", "host": ["{{base_url}}"], "path": ["api", "auth", "login"]},
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@studentmanagement.com\",\n  \"password\": \"admin123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login (FACULTY)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "{{base_url}}/api/auth/login", "host": ["{{base_url}}"], "path": ["api", "auth", "login"]},
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"faculty@studentmanagement.com\",\n  \"password\": \"faculty123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login (STUDENT)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "{{base_url}}/api/auth/login", "host": ["{{base_url}}"], "path": ["api", "auth", "login"]},
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"student@studentmanagement.com\",\n  \"password\": \"student123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+            "url": {"raw": "{{base_url}}/api/auth/logout", "host": ["{{base_url}}"], "path": ["api", "auth", "logout"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 - Students",
+      "item": [
+        {
+          "name": "Create Student",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{jwt_token}}"}
+            ],
+            "url": {"raw": "{{base_url}}/api/students", "host": ["{{base_url}}"], "path": ["api", "students"]},
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rollNumber\": \"CS-2026-010\",\n  \"name\": \"Jane Smith\",\n  \"email\": \"jane.smith@student.com\",\n  \"phone\": \"+9166666666\",\n  \"dob\": \"2003-08-20\",\n  \"gender\": \"FEMALE\",\n  \"address\": \"456 Elm Street\",\n  \"departmentId\": 1,\n  \"semester\": 3,\n  \"status\": \"ACTIVE\",\n  \"password\": \"student123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Students (with search/filter/pagination)",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+            "url": {
+              "raw": "{{base_url}}/api/students?page=0&size=10&sortBy=name&sortDir=asc",
+              "host": ["{{base_url}}"],
+              "path": ["api", "students"],
+              "query": [
+                {"key": "search", "value": "", "disabled": true},
+                {"key": "departmentId", "value": "1", "disabled": true},
+                {"key": "semester", "value": "4", "disabled": true},
+                {"key": "status", "value": "ACTIVE", "disabled": true},
+                {"key": "page", "value": "0"},
+                {"key": "size", "value": "10"},
+                {"key": "sortBy", "value": "name"},
+                {"key": "sortDir", "value": "asc"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Student by ID",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+            "url": {"raw": "{{base_url}}/api/students/1", "host": ["{{base_url}}"], "path": ["api", "students", "1"]}
+          }
+        },
+        {
+          "name": "Update Student",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{jwt_token}}"}
+            ],
+            "url": {"raw": "{{base_url}}/api/students/1", "host": ["{{base_url}}"], "path": ["api", "students", "1"]},
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rollNumber\": \"CS-2026-001\",\n  \"name\": \"John Doe Updated\",\n  \"email\": \"student@studentmanagement.com\",\n  \"phone\": \"+9177777777\",\n  \"dob\": \"2004-05-15\",\n  \"gender\": \"MALE\",\n  \"address\": \"789 Updated St\",\n  \"departmentId\": 1,\n  \"semester\": 5,\n  \"status\": \"ACTIVE\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Student",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+            "url": {"raw": "{{base_url}}/api/students/2", "host": ["{{base_url}}"], "path": ["api", "students", "2"]}
+          }
+        },
+        {
+          "name": "Upload Student Photo",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+            "url": {"raw": "{{base_url}}/api/students/1/photo", "host": ["{{base_url}}"], "path": ["api", "students", "1", "photo"]},
+            "body": {
+              "mode": "formdata",
+              "formdata": [{"key": "file", "type": "file", "src": "/path/to/photo.jpg"}]
+            }
+          }
+        },
+        {
+          "name": "Export Students CSV",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+            "url": {"raw": "{{base_url}}/api/students/export/csv", "host": ["{{base_url}}"], "path": ["api", "students", "export", "csv"]}
+          }
+        },
+        {
+          "name": "Export Students Excel",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+            "url": {"raw": "{{base_url}}/api/students/export/excel", "host": ["{{base_url}}"], "path": ["api", "students", "export", "excel"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 - Faculty",
+      "item": [
+        {
+          "name": "Create Faculty",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{jwt_token}}"}
+            ],
+            "url": {"raw": "{{base_url}}/api/faculty", "host": ["{{base_url}}"], "path": ["api", "faculty"]},
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Dr. Alan Turing\",\n  \"email\": \"a.turing@college.com\",\n  \"phone\": \"+9155555555\",\n  \"qualification\": \"Ph.D. in Mathematics\",\n  \"departmentId\": 1,\n  \"password\": \"faculty123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Faculty",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+            "url": {
+              "raw": "{{base_url}}/api/faculty?page=0&size=10&sortBy=name&sortDir=asc",
+              "host": ["{{base_url}}"],
+              "path": ["api", "faculty"],
+              "query": [
+                {"key": "page", "value": "0"},
+                {"key": "size", "value": "10"},
+                {"key": "sortBy", "value": "name"},
+                {"key": "sortDir", "value": "asc"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Faculty by ID",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+            "url": {"raw": "{{base_url}}/api/faculty/1", "host": ["{{base_url}}"], "path": ["api", "faculty", "1"]}
+          }
+        },
+        {
+          "name": "Update Faculty",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{jwt_token}}"}
+            ],
+            "url": {"raw": "{{base_url}}/api/faculty/1", "host": ["{{base_url}}"], "path": ["api", "faculty", "1"]},
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Dr. Alan Turing Updated\",\n  \"email\": \"faculty@studentmanagement.com\",\n  \"phone\": \"+9155555555\",\n  \"qualification\": \"Ph.D. in Computer Science & Mathematics\",\n  \"departmentId\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Faculty",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+            "url": {"raw": "{{base_url}}/api/faculty/2", "host": ["{{base_url}}"], "path": ["api", "faculty", "2"]}
+          }
+        },
+        {
+          "name": "Assign Faculty to Department",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+            "url": {
+              "raw": "{{base_url}}/api/faculty/1/assign-department?departmentId=2",
+              "host": ["{{base_url}}"],
+              "path": ["api", "faculty", "1", "assign-department"],
+              "query": [{"key": "departmentId", "value": "2"}]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4 - Courses",
+      "item": [
+        {
+          "name": "Create Course",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{jwt_token}}"}
+            ],
+            "url": {"raw": "{{base_url}}/api/courses", "host": ["{{base_url}}"], "path": ["api", "courses"]},
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseCode\": \"CS401\",\n  \"courseName\": \"Machine Learning\",\n  \"credits\": 4,\n  \"semester\": 7,\n  \"facultyId\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Courses",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+            "url": {
+              "raw": "{{base_url}}/api/courses?page=0&size=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "courses"],
+              "query": [
+                {"key": "page", "value": "0"},
+                {"key": "size", "value": "10"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Course by ID",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+            "url": {"raw": "{{base_url}}/api/courses/1", "host": ["{{base_url}}"], "path": ["api", "courses", "1"]}
+          }
+        },
+        {
+          "name": "Update Course",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{jwt_token}}"}
+            ],
+            "url": {"raw": "{{base_url}}/api/courses/1", "host": ["{{base_url}}"], "path": ["api", "courses", "1"]},
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseCode\": \"CS401\",\n  \"courseName\": \"Advanced Machine Learning\",\n  \"credits\": 4,\n  \"semester\": 7,\n  \"facultyId\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Course",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+            "url": {"raw": "{{base_url}}/api/courses/3", "host": ["{{base_url}}"], "path": ["api", "courses", "3"]}
+          }
+        },
+        {
+          "name": "Assign Faculty to Course",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+            "url": {
+              "raw": "{{base_url}}/api/courses/1/assign-faculty?facultyId=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "courses", "1", "assign-faculty"],
+              "query": [{"key": "facultyId", "value": "1"}]
+            }
+          }
+        },
+        {
+          "name": "Assign Students to Course",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{jwt_token}}"}
+            ],
+            "url": {"raw": "{{base_url}}/api/courses/1/assign-students", "host": ["{{base_url}}"], "path": ["api", "courses", "1", "assign-students"]},
+            "body": {
+              "mode": "raw",
+              "raw": "[1, 2, 3]"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5 - Attendance",
+      "item": [
+        {
+          "name": "Mark Attendance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{jwt_token}}"}
+            ],
+            "url": {"raw": "{{base_url}}/api/attendance", "host": ["{{base_url}}"], "path": ["api", "attendance"]},
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": 1,\n  \"courseId\": 2,\n  \"date\": \"2026-07-08\",\n  \"status\": \"PRESENT\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Attendance by Student",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+            "url": {"raw": "{{base_url}}/api/attendance/student/1", "host": ["{{base_url}}"], "path": ["api", "attendance", "student", "1"]}
+          }
+        },
+        {
+          "name": "Get Attendance Percentage",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+            "url": {"raw": "{{base_url}}/api/attendance/student/1/percentage", "host": ["{{base_url}}"], "path": ["api", "attendance", "student", "1", "percentage"]}
+          }
+        },
+        {
+          "name": "Monthly Attendance Report",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+            "url": {
+              "raw": "{{base_url}}/api/attendance/student/1/monthly-report?year=2026&month=7",
+              "host": ["{{base_url}}"],
+              "path": ["api", "attendance", "student", "1", "monthly-report"],
+              "query": [
+                {"key": "year", "value": "2026"},
+                {"key": "month", "value": "7"}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6 - Marks",
+      "item": [
+        {
+          "name": "Upload Marks",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{jwt_token}}"}
+            ],
+            "url": {"raw": "{{base_url}}/api/marks", "host": ["{{base_url}}"], "path": ["api", "marks"]},
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": 1,\n  \"courseId\": 2,\n  \"internalMarks\": 35,\n  \"externalMarks\": 55\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Marks by Student",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+            "url": {"raw": "{{base_url}}/api/marks/student/1", "host": ["{{base_url}}"], "path": ["api", "marks", "student", "1"]}
+          }
+        },
+        {
+          "name": "Calculate GPA",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+            "url": {"raw": "{{base_url}}/api/marks/student/1/gpa", "host": ["{{base_url}}"], "path": ["api", "marks", "student", "1", "gpa"]}
+          }
+        },
+        {
+          "name": "Get Semester Results",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+            "url": {
+              "raw": "{{base_url}}/api/marks/student/1/semester-result?semester=4",
+              "host": ["{{base_url}}"],
+              "path": ["api", "marks", "student", "1", "semester-result"],
+              "query": [{"key": "semester", "value": "4"}]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7 - Dashboards",
+      "item": [
+        {
+          "name": "Admin Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+            "url": {"raw": "{{base_url}}/api/dashboard/admin", "host": ["{{base_url}}"], "path": ["api", "dashboard", "admin"]}
+          }
+        },
+        {
+          "name": "Student Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+            "url": {"raw": "{{base_url}}/api/dashboard/student/1", "host": ["{{base_url}}"], "path": ["api", "dashboard", "student", "1"]}
+          }
+        },
+        {
+          "name": "Faculty Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+            "url": {"raw": "{{base_url}}/api/dashboard/faculty/1", "host": ["{{base_url}}"], "path": ["api", "dashboard", "faculty", "1"]}
+          }
+        }
+      ]
+    }
+  ]
+}
